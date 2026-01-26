@@ -6,19 +6,33 @@ namespace Y10_ComparingAlgorithmsAssignment
 {
     internal class Program
     {
+        
         static void Main(string[] args)
         {
             Random n = new Random();
-            Stopwatch sw = new Stopwatch();
+            
             Console.WriteLine("What size array would you like?");
             int size = Convert.ToInt32(Console.ReadLine()!);
-            foreach (int i in CreateArray(size, n))
-            {
-                Console.Write($"{i}, ");
-            }
-            Console.WriteLine("\n");
+            int[] array = CreateArray(size, n);
+            WriteArray(array);
             menu(CreateArray(size, n));
 
+        }
+        static void WriteArray(int[] array)
+        {
+            foreach (int i in array)
+            {
+                Console.Write($"{i}");
+                if (Array.IndexOf(array, i) < array.Length - 1)
+                {
+                    Console.Write(", ");
+                }
+                else if (Array.IndexOf(array, i) == array.Length - 1)
+                {
+                    Console.WriteLine(".");
+                }
+            }
+            Console.WriteLine("\n");
         }
         static int[] CreateArray(int size, Random r)
         {
@@ -29,8 +43,10 @@ namespace Y10_ComparingAlgorithmsAssignment
             }
             return array;
         }
+        
         static void menu(int[] a)
         {
+            Stopwatch sw = new Stopwatch();
             Console.WriteLine("Menu options: ");
             Console.WriteLine("1. Linear Search");
             Console.WriteLine("2. Binary search (this will only work with sorted arrays, so use a sorting algorithm first)");
@@ -42,110 +58,50 @@ namespace Y10_ComparingAlgorithmsAssignment
             int option = Convert.ToInt32(Console.ReadLine()!);
             int num_to_find = 0;
             bool found;
-            switch (option)
+
+            do
             {
-                case 1:
-                    Console.WriteLine("What is your search key/the number you want to find?");
-                    num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                    found = LinearSearch(a, num_to_find);
-                    if (found)
-                    {
-                        Console.WriteLine("It was found, woohoo");
-                    }
-                    else
-                    {
-                        Console.WriteLine("It wasn't found :(");
-                    }
-                    break;
-                case 2:
-                    Console.WriteLine("What is your search key/the number you want to find?");
-                    num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                    found = BinarySearch(a, num_to_find);
-                    if (found)
-                    {
-                        Console.WriteLine("It was found, woohoo");
-                    }
-                    else
-                    {
-                        Console.WriteLine("It wasn't found :(");
-                    }
-                    break;
-                case 3:
-                    BubbleSort(a);
-                    Console.WriteLine("Would you like to do a searching algorithm now? \nOptions: \n1. Linear Search \n2. Binary search \n9. Exit");
-                    switch (Convert.ToInt32(Console.ReadLine()!))
-                    {
-                        case 1:
-                            Console.WriteLine("What is your search key/the number you want to find?");
-                            num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                            found = LinearSearch(a, num_to_find);
-                            if (found)
-                            {
-                                Console.WriteLine("It was found, woohoo");
-                            }
-                            else
-                            {
-                                Console.WriteLine("It wasn't found :(");
-                            }
-                            break;
-                        case 2:
-                            Console.WriteLine("What is your search key/the number you want to find?");
-                            num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                            found = BinarySearch(a, num_to_find);
-                            if (found)
-                            {
-                                Console.WriteLine("It was found, woohoo");
-                            }
-                            else
-                            {
-                                Console.WriteLine("It wasn't found :(");
-                            }
-                            break;
-                        case 9:
-                            Console.WriteLine("good riddance");
-                            break;
-                    }
-                    break;
-                case 4:
-                    MergeSortRecursive(a, a[0], a[a.Length - 1]);
-                    Console.WriteLine("Would you like to do a searching algorithm now? \nOptions: \n1. Linear Search \n2. Binary search \n9. Exit");
-                    switch (Convert.ToInt32(Console.ReadLine()!))
-                    {
-                        case 1:
-                            Console.WriteLine("What is your search key/the number you want to find?");
-                            num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                            found = LinearSearch(a, num_to_find);
-                            if (found)
-                            {
-                                Console.WriteLine("It was found, woohoo");
-                            }
-                            else
-                            {
-                                Console.WriteLine("It wasn't found :(");
-                            }
-                            break;
-                        case 2:
-                            Console.WriteLine("What is your search key/the number you want to find?");
-                            num_to_find = Convert.ToInt32(Console.ReadLine()!);
-                            found = BinarySearch(a, num_to_find);
-                            if (found)
-                            {
-                                Console.WriteLine("It was found, woohoo");
-                            }
-                            else
-                            {
-                                Console.WriteLine("It wasn't found :(");
-                            }
-                            break;
-                        case 9:
-                            Console.WriteLine("good riddance");
-                            break;
-                    }
-                    break;
-                case 9:
-                    Console.WriteLine("Good riddance");
-                    break;
-            }
+                sw.Reset();
+                switch (option)
+                {
+                    case 1:
+                        Console.WriteLine("What is your search key/the number you want to find?");
+                        num_to_find = Convert.ToInt32(Console.ReadLine()!);
+                        found = LinearSearch(a, num_to_find);
+                        option = 9;
+                        break;
+                    case 2:
+                        Console.WriteLine("What is your search key/the number you want to find?");
+                        num_to_find = Convert.ToInt32(Console.ReadLine()!);
+                        found = BinarySearch(a, num_to_find);
+                        option = 9;
+                        break;
+                    case 3:
+                        sw.Start();
+                        BubbleSort(a);
+                        sw.Stop();
+                        Console.WriteLine($"The algorithm took {sw.ElapsedMilliseconds} milliseconds to sort.");
+                        Console.WriteLine("Would you like to do a searching algorithm now? \nOptions: \n1. Linear Search \n2. Binary search \n9. Exit");
+                        option = Convert.ToInt32(Console.ReadLine()!);
+                        break;
+                    case 4:
+
+                        sw.Start();
+                        MergeSortRecursive(a, 0, a.Length - 1);
+                        sw.Stop();
+
+                        Console.Write("Sorted array: ");
+                        WriteArray(a);
+                        Console.WriteLine($"The array took {sw.ElapsedMilliseconds} milliseconds to sort");
+
+                        Console.WriteLine("Would you like to do a searching algorithm now? \nOptions: \n1. Linear Search \n2. Binary search \n9. Exit");
+                        option = Convert.ToInt32(Console.ReadLine()!);
+                        break;
+                    case 9:
+                        Console.WriteLine("Good riddance");
+                        break;
+                }
+            } while (option != 9);
         }
 
         static void BubbleSort(int[] a)
@@ -167,10 +123,7 @@ namespace Y10_ComparingAlgorithmsAssignment
                 length = last_swap;
             }
             Console.Write("Sorted array: ");
-            foreach (int i in a)
-            {
-                Console.Write($"{i}, ");
-            }
+            WriteArray(a);
         }
         static void Merge(int[] a, int low, int mid, int high)
         {
@@ -225,11 +178,7 @@ namespace Y10_ComparingAlgorithmsAssignment
                 MergeSortRecursive(a, mid + 1, high);
                 Merge(a, low, mid, high);
             }
-            Console.Write("Sorted array: ");
-            foreach (int i in a)
-            {
-                Console.Write($"{i}, ");
-            }
+
         }
         static bool LinearSearch(int[] a, int numToFind)
         {
